@@ -1,62 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout | DrishyaLuxe</title>
+  <meta name="author" content="Drishti Raina">
+  <meta name="description" content="Securely complete your Drishya Luxe order.">
+  <title>Checkout — Drishya Luxe</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
-<body>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
 
-  <header>
-    <div class="logo">
-      <i class="fa-solid fa-bag-shopping"></i>
-      <span>DrishyaLuxe</span>
-    </div>
-    <button id="theme-toggle">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-  </header>
+  <main id="main">
+    <section class="page-hero page-hero-sm">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="cart.html">Cart</a><span aria-hidden="true">/</span><span aria-current="page">Checkout</span>
+        </nav>
+        <h1>Secure Checkout</h1>
+      </div>
+    </section>
 
-  <main class="checkout-page">
-    <h1>Checkout</h1>
-
-    <form id="checkout-form">
-      <h2>Delivery Details</h2>
-
-      <label for="customer-name">Full Name</label>
-      <input type="text" id="customer-name" required>
-
-      <label for="customer-email">Email Address</label>
-      <input type="email" id="customer-email" required>
-
-      <label for="customer-phone">Phone Number</label>
-      <input
-        type="tel"
-        id="customer-phone"
-        pattern="[0-9]{10}"
-        maxlength="10"
-        required
-      >
-
-      <label for="customer-address">Delivery Address</label>
-      <textarea id="customer-address" rows="4" required></textarea>
-
-      <h2>Order Summary</h2>
-      <div id="checkout-items"></div>
-
-      <p>
-        <strong>Total: <span id="checkout-total">₹0</span></strong>
-      </p>
-
-      <button type="submit">Place Order</button>
-    </form>
-
-    <p id="checkout-message" role="status"></p>
+    <section class="section-tight container" id="checkout-root"></section>
   </main>
 
-  <script src="script.js" defer></script>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

@@ -1,214 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - DrishyaLuxe</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Drishti Raina">
+  <meta name="description" content="Learn about Drishya Luxe — our story, mission, vision and why thousands of customers love shopping with us.">
+  <title>About Us — Drishya Luxe</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
-<body>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span>DrishyaLuxe</span>
-        </div>
-
-        <div class="search-box">
-            <input
-                type="text"
-                id="search-input"
-                placeholder="Search for products..."
-                aria-label="Search products"
-            >
-            <i class="fa-solid fa-magnifying-glass" id="search-btn"></i>
-        </div>
-
-        <div class="header-icons">
-            <a href="wishlist.html" aria-label="Wishlist">
-                <i class="fa-regular fa-heart"></i>
-                <span id="wishlist-count">0</span>
-            </a>
-
-            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span id="cart-count">0</span>
-            </a>
-
-            <button type="button" id="theme-toggle" aria-label="Toggle theme">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="products.html" class="active">Products</a>
-        <a href="index.html#categories">Categories</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-    </nav>
-
-
-    <!-- About Banner -->
-    <section class="about-banner">
-        <h1>About ShopEase</h1>
-        <p>Your shopping experience, made simple.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About Us</span>
+        </nav>
+        <h1>About Drishya Luxe</h1>
+        <p>Making online shopping simple, joyful and affordable for everyone.</p>
+      </div>
     </section>
 
-    <!-- Our Story -->
-    <section class="about-story">
-
-        <div class="story-image">
-            <img
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80"
-                alt="Inside a clothing store">
-        </div>
-
-        <div class="story-content">
-            <h2>Our Story</h2>
-
-            <p>
-                Welcome to ShopEase, your destination for quality
-                products at great prices.
-            </p>
-
-            <p>
-                We created ShopEase to make online shopping simple,
-                convenient, and enjoyable. From everyday essentials
-                to the latest trends, we bring a variety of products
-                together in one place.
-            </p>
-
-            <p>
-                Our goal is to help every customer find products
-                they love without making shopping complicated.
-            </p>
-        </div>
-
+    <section class="section container split" aria-labelledby="story-title">
+      <div class="split-text reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2 id="story-title">Your trusted online store for quality products</h2>
+        <p>Drishya Luxe started with a simple idea: shopping online should feel effortless. We bring together high-quality electronics, fashion, accessories and footwear from brands you love — all in one place, at prices that make sense.</p>
+        <p>Every product in our store is carefully selected for quality and value. With secure payments, fast delivery and friendly support, we make sure every order is a great experience from browsing to unboxing.</p>
+        <p><em>Drishya</em> is Sanskrit for “that which is seen” — our promise that every piece we showcase is worth a second look.</p>
+        <a class="btn btn-primary" href="products.html">Explore Products <span data-icon="arrowRight"></span></a>
+      </div>
+      <div class="split-media reveal">
+        <img decoding="async" src="images/about-team.jpg" alt="The Drishya Luxe team collaborating around a table" loading="lazy">
+        <div class="media-badge glass"><strong>Since 2020</strong><span>Serving happy customers</span></div>
+      </div>
     </section>
 
-    <!-- Mission and Vision -->
-    <section class="mission-vision">
-
-        <div class="mission-card">
-            <i class="fa-solid fa-bullseye"></i>
-            <h2>Our Mission</h2>
-            <p>
-                To provide a convenient shopping experience with
-                quality products, fair prices, and customer-focused service.
-            </p>
-        </div>
-
-        <div class="mission-card">
-            <i class="fa-solid fa-eye"></i>
-            <h2>Our Vision</h2>
-            <p>
-                To become a trusted shopping destination where customers
-                can discover products they need with confidence.
-            </p>
-        </div>
-
+    <section class="section container" aria-label="Mission and vision">
+      <div class="mv-grid">
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="target"></span>
+          <h3>Our Mission</h3>
+          <p>To provide high-quality products at the best prices with an excellent, customer-first shopping experience — every single time.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="eye"></span>
+          <h3>Our Vision</h3>
+          <p>To become the most trusted and customer-centric online shopping destination in India, where everyone finds what they love.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Why Choose Us -->
-    <section class="why-choose-us">
-
-        <div class="section-heading">
-            <h2>Why Choose DRISHYA LUXE?</h2>
-            <p>We make every shopping experience count.</p>
+    <section class="section container" aria-labelledby="offer-title">
+      <div class="section-head section-head-center">
+        <div>
+          <span class="eyebrow">What We Offer</span>
+          <h2 id="offer-title">Something for everyone</h2>
         </div>
-
-        <div class="about-benefits">
-
-            <div class="about-benefit">
-                <i class="fa-solid fa-tags"></i>
-                <h3>Great Prices</h3>
-                <p>Find great value across our product collection.</p>
-            </div>
-
-            <div class="about-benefit">
-                <i class="fa-solid fa-box-open"></i>
-                <h3>Quality Products</h3>
-                <p>Explore products selected for everyday needs.</p>
-            </div>
-
-            <div class="about-benefit">
-                <i class="fa-solid fa-truck-fast"></i>
-                <h3>Easy Shopping</h3>
-                <p>Browse and discover products in one convenient place.</p>
-            </div>
-
-            <div class="about-benefit">
-                <i class="fa-solid fa-headset"></i>
-                <h3>Customer Support</h3>
-                <p>We're here to help with your shopping questions.</p>
-            </div>
-
-        </div>
-
+      </div>
+      <div class="feature-grid">
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="zap"></span>
+          <h3>Electronics</h3>
+          <p>Headphones, smartwatches, cameras, laptops and smart gadgets from leading brands.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="sparkles"></span>
+          <h3>Clothing</h3>
+          <p>Comfortable everyday wear, cosy hoodies and timeless jackets for every season.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="bag"></span>
+          <h3>Accessories</h3>
+          <p>Handbags, watches, sunglasses, wallets and fragrances to complete your look.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="package"></span>
+          <h3>Footwear</h3>
+          <p>Running shoes and street-style sneakers built for comfort and style.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Call to Action -->
-    <section class="about-cta">
-        <h2>Ready to Start Shopping?</h2>
-        <p>Explore our collection and discover something you love.</p>
-        <a href="products.html" class="shop-btn">Explore Products</a>
+    <section class="section container" aria-labelledby="why-title">
+      <div class="section-head section-head-center">
+        <div>
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 id="why-title">Shopping you can trust</h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="award"></span>
+          <h3>Quality Assured</h3>
+          <p>Every product is checked for quality so you only get the best.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="truck"></span>
+          <h3>Fast Delivery</h3>
+          <p>Quick doorstep delivery with free shipping on orders over ₹999.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="shield"></span>
+          <h3>Secure Payments</h3>
+          <p>Your payments and personal data are always protected.</p>
+        </article>
+        <article class="feature card reveal">
+          <span class="feature-icon" data-icon="headset"></span>
+          <h3>24/7 Support</h3>
+          <p>Our friendly support team is always ready to help you.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <section class="section container" aria-label="Drishya Luxe in numbers">
+      <div class="stats card reveal">
+        <div class="stat"><strong class="gradient-text" data-counter="10000" data-suffix="+">0</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong class="gradient-text" data-counter="500" data-suffix="+">0</strong><span>Products</span></div>
+        <div class="stat"><strong class="gradient-text" data-counter="50" data-suffix="+">0</strong><span>Brands</span></div>
+        <div class="stat"><strong class="gradient-text" data-counter="4.8" data-decimals="1" data-suffix="★">0</strong><span>Customer Rating</span></div>
+      </div>
+    </section>
 
-        <div class="footer-container">
-
-            <div class="footer-column">
-                <h2>ShopEase</h2>
-                <p>Your one-stop destination for trendy products
-                   at amazing prices.</p>
-            </div>
-
-            <div class="footer-column">
-                <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
-                <a href="products.html">Products</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>Customer Support</h3>
-                <a href="#">FAQs</a>
-                <a href="#">Shipping Policy</a>
-                <a href="#">Return Policy</a>
-                <a href="#">Privacy Policy</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>Subscribe to Us</h3>
-                <p>Get updates about new products and offers.</p>
-
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Enter your email">
-                    <button type="button">Subscribe</button>
-                </form>
-            </div>
-
+    <section class="section container">
+      <div class="cta panel-gradient reveal">
+        <h2>Ready to find something you'll love?</h2>
+        <p>Thousands of products, unbeatable deals and fast delivery — start shopping today.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light btn-lg" href="products.html">Start Shopping <span data-icon="arrowRight"></span></a>
+          <a class="btn btn-glass btn-lg" href="contact.html">Contact Us</a>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 Drishya Luxe. All rights reserved.</p>
-        </div>
-
-    </footer>
-    
-
-
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

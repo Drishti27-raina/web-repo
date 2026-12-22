@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --ink: #161412;
+  --gold: #b8893f;
+  --gold-light: #e6c784;
+  --overlay: 14 12 10;
+  --gradient-ink: linear-gradient(135deg, #1a1714 0%, #2f2820 100%);
+  --gradient-gold: linear-gradient(135deg, #a77a35 0%, #dcb86e 50%, #b8893f 100%);
+
+  --primary: #8a6a2f;
+  --accent: var(--gold);
+  --success: #16a34a;
+  --danger: #e11d48;
+  --star: #f59e0b;
+
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-2: #f4f0ea;
+  --surface-3: #e7e0d5;
+  --text: #161412;
+  --text-muted: #6b645b;
+  --border: #ebe5dc;
+
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  --ring: color-mix(in srgb, var(--primary) 30%, transparent);
+  --btn-bg: var(--gradient-ink);
+  --btn-color: #fff;
+  --btn-shadow: 0 12px 28px -12px rgb(var(--overlay) / 0.55);
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.6);
+  --scrim: rgb(var(--overlay) / 0.55);
+
+  --shadow-sm: 0 1px 2px rgb(var(--overlay) / 0.05), 0 1px 3px rgb(var(--overlay) / 0.04);
+  --shadow-md: 0 10px 28px -12px rgb(var(--overlay) / 0.18);
+  --shadow-lg: 0 28px 56px -20px rgb(var(--overlay) / 0.28);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  --container: 1240px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 72px;
+  --announce-h: 38px;
+  --section-space: clamp(56px, 8vw, 104px);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #d9b26a;
+  --bg: #0c0b0a;
+  --surface: #151311;
+  --surface-2: #1d1a17;
+  --surface-3: #2b2621;
+  --text: #f3efe8;
+  --text-muted: #a39b90;
+  --border: #2a2520;
+
+  --btn-bg: var(--gradient-gold);
+  --btn-color: var(--ink);
+  --btn-shadow: 0 12px 28px -12px rgb(217 178 106 / 0.45);
+
+  --glass-bg: rgb(21 19 17 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.08);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 10px 28px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 28px 56px -20px rgb(0 0 0 / 0.7);
+}

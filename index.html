@@ -1,327 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - DrishyaLuxe</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Drishti Raina">
+  <meta name="description" content="Drishya Luxe — discover trending electronics, fashion, accessories and footwear at the best prices.">
+  <title>Drishya Luxe — Discover Trendy Products</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
-<body>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span>DrishyaLuxe</span>
+  <main id="main">
+    <section class="hero container" aria-label="Featured offers">
+      <div class="slider" id="hero-slider" tabindex="0" aria-roledescription="carousel">
+        <article class="slide is-active" aria-roledescription="slide">
+          <img decoding="async" class="slide-img" src="images/hero-1.jpg" alt="Woman holding colourful shopping bags">
+          <div class="slide-content">
+            <span class="eyebrow">New Season 2026</span>
+            <h1>Discover trends made for <span class="gradient-text">you</span></h1>
+            <p>Handpicked collections, unbeatable prices and lightning-fast delivery — only at Drishya Luxe.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#featured" data-scroll-to="#featured" data-magnetic>Shop Now <span data-icon="arrowRight"></span></a>
+              <a class="btn btn-glass btn-lg" href="products.html">Browse All</a>
+            </div>
+          </div>
+        </article>
+        <article class="slide" aria-roledescription="slide">
+          <img decoding="async" class="slide-img" src="images/hero-2.jpg" alt="Red and black shopping bags">
+          <div class="slide-content">
+            <span class="eyebrow">Festive Sale</span>
+            <h2>Up to <span class="gradient-text">50% off</span> on top brands</h2>
+            <p>Grab limited-time deals on gadgets, fashion and accessories before they are gone.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="products.html?sort=discount">Shop the Sale <span data-icon="arrowRight"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="slide" aria-roledescription="slide">
+          <img decoding="async" class="slide-img" src="images/hero-3.jpg" alt="Modern clothing store interior">
+          <div class="slide-content">
+            <span class="eyebrow">Fresh Arrivals</span>
+            <h2>Style that fits your <span class="gradient-text">everyday</span></h2>
+            <p>Comfortable hoodies, classic jackets and sneakers you'll want to wear on repeat.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="products.html?category=clothing">Explore Clothing <span data-icon="arrowRight"></span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="slider-controls">
+          <button type="button" class="slider-arrow" data-slide="prev" aria-label="Previous slide" data-icon="chevronLeft"></button>
+          <div class="slider-dots"></div>
+          <button type="button" class="slider-arrow" data-slide="next" aria-label="Next slide" data-icon="chevronRight"></button>
         </div>
 
-        <div class="search-box">
-            <input
-                type="text"
-                id="search-input"
-                placeholder="Search for products..."
-                aria-label="Search products"
-            >
-            <i class="fa-solid fa-magnifying-glass" id="search-btn"></i>
+        <div class="hero-float glass">
+          <span class="hero-float-icon" data-icon="star"></span>
+          <div><strong>4.8/5 rating</strong><span>from 10,000+ happy shoppers</span></div>
         </div>
-
-        <div class="header-icons">
-            <a href="wishlist.html" aria-label="Wishlist">
-                <i class="fa-regular fa-heart"></i>
-                <span id="wishlist-count">0</span>
-            </a>
-
-            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span id="cart-count">0</span>
-            </a>
-
-            <button type="button" id="theme-toggle" aria-label="Toggle theme">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="products.html" class="active">Products</a>
-        <a href="index.html#categories">Categories</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Discover<br>Trendy Products<br>For a Better You</h1>
-
-            <p>
-                Latest collections, best prices and amazing offers
-                only at ShopEase.
-            </p>
-
-            <a href="products.html" class="shop-btn">Shop Now</a>
-        </div>
-
-        <div class="hero-image">
-            <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4C-XsDAuLydkklwXeYStUgdRFEJlTt9U7KuSj4A21kA&s=10"
-                alt="Woman shopping for fashion products">
-        </div>
+      </div>
     </section>
 
-<!-- Benefits Section -->
-<section class="benefits">
+    <section class="container section-tight" aria-label="Why shop with us">
+      <ul class="perks" id="perks"></ul>
+    </section>
 
-    <div class="benefit">
-        <i class="fa-solid fa-truck-fast"></i>
+    <section class="section container" id="featured" aria-labelledby="featured-title">
+      <div class="section-head">
         <div>
-            <h3>Free Shipping</h3>
-            <p>On eligible orders</p>
+          <span class="eyebrow">Handpicked for you</span>
+          <h2 id="featured-title">Featured Products</h2>
         </div>
-    </div>
+        <a class="btn btn-outline" href="products.html">View All <span data-icon="arrowRight"></span></a>
+      </div>
+      <div class="product-grid" id="featured-grid"></div>
+    </section>
 
-    <div class="benefit">
-        <i class="fa-solid fa-shield-halved"></i>
+    <section class="section container" id="categories" aria-labelledby="categories-title">
+      <div class="section-head">
         <div>
-            <h3>Secure Payment</h3>
-            <p>Safe and secure checkout</p>
+          <span class="eyebrow">Browse</span>
+          <h2 id="categories-title">Shop by Category</h2>
         </div>
-    </div>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </section>
 
-    <div class="benefit">
-        <i class="fa-solid fa-rotate-left"></i>
+    <section class="section container rail-section" id="new-arrivals" aria-labelledby="new-arrivals-title">
+      <div class="section-head">
         <div>
-            <h3>Easy Returns</h3>
-            <p>Hassle-free returns</p>
+          <span class="eyebrow">Just landed</span>
+          <h2 id="new-arrivals-title">New Arrivals</h2>
         </div>
-    </div>
+        <div class="rail-nav">
+          <button type="button" class="icon-btn icon-btn-lg" data-rail-step="-1" aria-label="Scroll left" data-icon="chevronLeft"></button>
+          <button type="button" class="icon-btn icon-btn-lg" data-rail-step="1" aria-label="Scroll right" data-icon="chevronRight"></button>
+        </div>
+      </div>
+      <div id="new-arrivals-rail"></div>
+    </section>
 
-    <div class="benefit">
-        <i class="fa-solid fa-headset"></i>
+    <section class="section container" aria-labelledby="deal-title">
+      <div class="deal-banner panel-gradient reveal">
+        <div class="deal-content">
+          <span class="eyebrow eyebrow-light">Deal of the day</span>
+          <h2 id="deal-title">Get up to 50% off on selected products</h2>
+          <p>Fresh discounts drop every midnight. Don't miss out — the timer is ticking!</p>
+          <div class="countdown" id="countdown" aria-label="Time left for today's deal">
+            <div><strong data-unit="hours">00</strong><span>Hours</span></div>
+            <div><strong data-unit="minutes">00</strong><span>Mins</span></div>
+            <div><strong data-unit="seconds">00</strong><span>Secs</span></div>
+          </div>
+          <a class="btn btn-light btn-lg" href="products.html?sort=discount">Grab the Deal <span data-icon="arrowRight"></span></a>
+        </div>
+        <img decoding="async" class="deal-img" src="images/hero-2.jpg" alt="Shopping bags on a dark background" loading="lazy">
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Brands we carry">
+      <div class="marquee-track" id="brand-marquee"></div>
+    </section>
+
+    <section class="section container rail-section" id="recent-section" aria-labelledby="recent-section-title" hidden>
+      <div class="section-head">
         <div>
-            <h3>24/7 Support</h3>
-            <p>Here to help you</p>
+          <span class="eyebrow">Pick up where you left off</span>
+          <h2 id="recent-section-title">Recently viewed</h2>
         </div>
-    </div>
-
-</section>
-
-<!-- Featured Products Section -->
-<section class="featured-products">
-
-    <div class="section-heading">
-        <h2>Featured Products</h2>
-        <p>Discover our most popular products</p>
-    </div>
-
-    <div class="product-container">
-
-        
-<!-- Product 1 -->
-<div class="product-card"
-     data-product-id="sports-shoes"
-     data-category="footwear"
-     data-price="1499">
-
-    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
-        <i class="fa-regular fa-heart"></i>
-    </button>
-
-    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
-         alt="Red sports shoes">
-
-    <h3>Sports Shoes</h3>
-    <p class="rating">★★★★★</p>
-    <p class="price">₹1,499</p>
-
-    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
-</div>
-
-<!-- Product 2 -->
-<div class="product-card"
-     data-product-id="classic-watch"
-     data-category="accessories"
-     data-price="2199">
-
-    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
-        <i class="fa-regular fa-heart"></i>
-    </button>
-
-    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
-         alt="Classic wrist watch">
-
-    <h3>Classic Watch</h3>
-    <p class="rating">★★★★★</p>
-    <p class="price">₹2,199</p>
-
-    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
-</div>
-
-<!-- Product 3 -->
-<div class="product-card"
-     data-product-id="wireless-headphones"
-     data-category="electronics"
-     data-price="1899">
-
-    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
-        <i class="fa-regular fa-heart"></i>
-    </button>
-
-    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
-         alt="Wireless headphones">
-
-    <h3>Wireless Headphones</h3>
-    <p class="rating">★★★★☆</p>
-    <p class="price">₹1,899</p>
-
-    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
-</div>
-
-<!-- Product 4 -->
-<div class="product-card"
-     data-product-id="fashion-handbag"
-     data-category="accessories"
-     data-price="1299">
-
-    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
-        <i class="fa-regular fa-heart"></i>
-    </button>
-
-    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80"
-         alt="Fashion handbag">
-
-    <h3>Fashion Handbag</h3>
-    <p class="rating">★★★★★</p>
-    <p class="price">₹1,299</p>
-
-    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
-</div>
-
-    </div>
-
-
-<!-- Shop by Category Section -->
-<section class="categories" id="categories">
-
-    <div class="section-heading">
-        <h2>Shop by Category</h2>
-        <p>Find the products you love</p>
-    </div>
-
-    <div class="category-container">
-
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=80" alt="Electronic devices">
-            <h3>Electronics</h3>
-            <a href="products.html">Explore Now</a>
+        <div class="rail-nav">
+          <button type="button" class="icon-btn icon-btn-lg" data-rail-step="-1" aria-label="Scroll left" data-icon="chevronLeft"></button>
+          <button type="button" class="icon-btn icon-btn-lg" data-rail-step="1" aria-label="Scroll right" data-icon="chevronRight"></button>
         </div>
+      </div>
+      <div id="recent-rail"></div>
+    </section>
 
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="Fashion clothing">
-            <h3>Clothing</h3>
-            <a href="products.html">Explore Now</a>
+    <section class="section container" aria-labelledby="testimonials-title">
+      <div class="section-head section-head-center">
+        <div>
+          <span class="eyebrow">Testimonials</span>
+          <h2 id="testimonials-title">Loved by thousands of shoppers</h2>
         </div>
+      </div>
+      <div class="testimonial-grid" id="testimonials"></div>
+    </section>
+  </main>
 
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=500&q=80" alt="Fashion accessories">
-            <h3>Accessories</h3>
-            <a href="products.html">Explore Now</a>
-        </div>
-
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Sports footwear">
-            <h3>Footwear</h3>
-            <a href="products.html">Explore Now</a>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Special Offers Section -->
-<section class="special-offer">
-
-    <div class="offer-content">
-        <p class="offer-label">LIMITED TIME OFFER</p>
-
-        <h2>Upgrade Your Style Today!</h2>
-
-        <p>Get up to 40% off on selected products.</p>
-
-        <a href="products.html" class="offer-btn">Shop Now</a>
-    </div>
-
-    <div class="offer-image">
-        <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80"
-            alt="Fashion store with clothing collection">
-    </div>
-
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <!-- About -->
-        <div class="footer-column">
-            <h2>ShopEase</h2>
-            <p>Your one-stop destination for trendy products
-               at amazing prices.</p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-column">
-            <h3>Quick Links</h3>
-            <a href="index.html">Home</a>
-            <a href="products.html">Products</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-        </div>
-
-        <!-- Customer Support -->
-        <div class="footer-column">
-            <h3>Customer Support</h3>
-            <a href="#">FAQs</a>
-            <a href="#">Shipping Policy</a>
-            <a href="#">Return Policy</a>
-            <a href="#">Privacy Policy</a>
-        </div>
-
-        <!-- Newsletter -->
-        <div class="footer-column">
-            <h3>Subscribe to Us</h3>
-            <p>Get updates about new products and offers.</p>
-
-            <form class="newsletter-form">
-                <input type="email" placeholder="Enter your email">
-                <button type="button">Subscribe</button>
-            </form>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>&copy; 2026 Drishya Luxe. All rights reserved.</p>
-    </div>
-
-</footer>
-
-
-
-
-
-
-    <!-- JavaScript file -->
-    
-
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

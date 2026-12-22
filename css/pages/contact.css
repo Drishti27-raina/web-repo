@@ -1,0 +1,163 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.contact-form {
+  padding: clamp(24px, 4vw, 40px);
+
+  & h2 {
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.contact-aside {
+  display: grid;
+  gap: 20px;
+}
+
+.info-card {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  --social-bg: var(--surface-2);
+  --social-color: var(--text);
+
+  & h2 {
+    font-size: 1.2rem;
+  }
+
+  & h3 {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+}
+
+.info-list {
+  display: grid;
+  gap: 18px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  & div {
+    display: grid;
+    line-height: 1.45;
+  }
+
+  & strong {
+    font-size: 0.92rem;
+  }
+
+  & :is(span, a) {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  & a:hover {
+    color: var(--primary);
+  }
+}
+
+.map {
+  overflow: hidden;
+
+  & iframe {
+    width: 100%;
+    height: 280px;
+    border: 0;
+  }
+
+  [data-theme="dark"] & iframe {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 840px;
+  margin-inline: auto;
+
+  & details {
+    padding-inline: 24px;
+    overflow: hidden;
+
+    &::details-content {
+      block-size: 0;
+      transition: block-size 0.35s var(--ease), content-visibility 0.35s allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+
+    &[open] summary .icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  & summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 20px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    & .icon {
+      color: var(--text-muted);
+      transition: transform 0.3s var(--ease);
+    }
+  }
+
+  & p {
+    padding-bottom: 20px;
+    color: var(--text-muted);
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions .btn {
+    flex: 1;
+  }
+}
