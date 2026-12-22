@@ -1,38 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - DrishyaLuxe</title>
 
-    <title>About Us - ShopEase</title>
-
-    <!-- Existing CSS file -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <script src="script.js" defer></script>
+</head>
 <body>
 
     <!-- Header -->
     <header>
         <div class="logo">
             <i class="fa-solid fa-bag-shopping"></i>
-            <span>ShopEase</span>
+            <span>DrishyaLuxe</span>
         </div>
 
         <div class="search-box">
-            <input type="text" placeholder="Search for products...">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search for products..."
+                aria-label="Search products"
+            >
+            <i class="fa-solid fa-magnifying-glass" id="search-btn"></i>
         </div>
 
         <div class="header-icons">
-            <a href="#"><i class="fa-regular fa-heart"></i></a>
-            <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
-            <button id="theme-toggle">
+            <a href="wishlist.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </a>
+
+            <button type="button" id="theme-toggle" aria-label="Toggle theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
         </div>
@@ -41,11 +50,12 @@
     <!-- Navigation -->
     <nav>
         <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
-      <a href="index.html#categories">Categories</a>
-        <a href="about.html" class="active">About Us</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
     </nav>
+
 
     <!-- About Banner -->
     <section class="about-banner">
@@ -112,7 +122,7 @@
     <section class="why-choose-us">
 
         <div class="section-heading">
-            <h2>Why Choose ShopEase?</h2>
+            <h2>Why Choose DRISHYA LUXE?</h2>
             <p>We make every shopping experience count.</p>
         </div>
 
@@ -193,10 +203,11 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 ShopEase. All rights reserved.</p>
+            <p>&copy; 2026 Drishya Luxe. All rights reserved.</p>
         </div>
 
     </footer>
+
 
 </body>
 </html>

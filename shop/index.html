@@ -1,18 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ShopEase - Online Shopping</title>
-
+    <title>Products - DrishyaLuxe</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- Font Awesome icons -->
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -20,18 +16,31 @@
     <header>
         <div class="logo">
             <i class="fa-solid fa-bag-shopping"></i>
-            <span>ShopEase</span>
+            <span>DrishyaLuxe</span>
         </div>
 
         <div class="search-box">
-            <input type="text" placeholder="Search for products...">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search for products..."
+                aria-label="Search products"
+            >
+            <i class="fa-solid fa-magnifying-glass" id="search-btn"></i>
         </div>
 
         <div class="header-icons">
-            <a href="#"><i class="fa-regular fa-heart"></i></a>
-            <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
-            <button id="theme-toggle" >
+            <a href="wishlist.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </a>
+
+            <button type="button" id="theme-toggle" aria-label="Toggle theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
         </div>
@@ -39,8 +48,8 @@
 
     <!-- Navigation -->
     <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="products.html">Products</a>
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
         <a href="index.html#categories">Categories</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
@@ -61,7 +70,7 @@
 
         <div class="hero-image">
             <img
-                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4C-XsDAuLydkklwXeYStUgdRFEJlTt9U7KuSj4A21kA&s=10"
                 alt="Woman shopping for fashion products">
         </div>
     </section>
@@ -113,127 +122,89 @@
 
     <div class="product-container">
 
-        <!-- Product 1 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Red sports shoes">
+        
+<!-- Product 1 -->
+<div class="product-card"
+     data-product-id="sports-shoes"
+     data-category="footwear"
+     data-price="1499">
 
-            <h3>Sports Shoes</h3>
+    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
+        <i class="fa-regular fa-heart"></i>
+    </button>
 
-            <p class="rating">★★★★★</p>
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+         alt="Red sports shoes">
 
-            <p class="price">₹1,499</p>
+    <h3>Sports Shoes</h3>
+    <p class="rating">★★★★★</p>
+    <p class="price">₹1,499</p>
 
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
+    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
+</div>
 
-        <!-- Product 2 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="Wrist watch">
+<!-- Product 2 -->
+<div class="product-card"
+     data-product-id="classic-watch"
+     data-category="accessories"
+     data-price="2199">
 
-            <h3>Classic Watch</h3>
+    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
+        <i class="fa-regular fa-heart"></i>
+    </button>
 
-            <p class="rating">★★★★★</p>
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
+         alt="Classic wrist watch">
 
-            <p class="price">₹2,199</p>
+    <h3>Classic Watch</h3>
+    <p class="rating">★★★★★</p>
+    <p class="price">₹2,199</p>
 
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
+    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
+</div>
 
-        <!-- Product 3 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Wireless headphones">
+<!-- Product 3 -->
+<div class="product-card"
+     data-product-id="wireless-headphones"
+     data-category="electronics"
+     data-price="1899">
 
-            <h3>Wireless Headphones</h3>
+    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
+        <i class="fa-regular fa-heart"></i>
+    </button>
 
-            <p class="rating">★★★★☆</p>
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+         alt="Wireless headphones">
 
-            <p class="price">₹1,899</p>
+    <h3>Wireless Headphones</h3>
+    <p class="rating">★★★★☆</p>
+    <p class="price">₹1,899</p>
 
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
+    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
+</div>
 
-        <!-- Product 4 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80" alt="Fashion handbag">
+<!-- Product 4 -->
+<div class="product-card"
+     data-product-id="fashion-handbag"
+     data-category="accessories"
+     data-price="1299">
 
-            <h3>Fashion Handbag</h3>
+    <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
+        <i class="fa-regular fa-heart"></i>
+    </button>
 
-            <p class="rating">★★★★★</p>
+    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80"
+         alt="Fashion handbag">
 
-            <p class="price">₹1,299</p>
+    <h3>Fashion Handbag</h3>
+    <p class="rating">★★★★★</p>
+    <p class="price">₹1,299</p>
 
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Featured Products Section -->
-<section class="featured-products">
-
-    <div class="section-heading">
-        <h2>Featured Products</h2>
-        <p>Discover our most popular products</p>
-    </div>
-
-    <div class="product-container">
-
-        <!-- Product 1 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Red sports shoes">
-
-            <h3>Sports Shoes</h3>
-
-            <p class="rating">★★★★★</p>
-
-            <p class="price">₹1,499</p>
-
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
-
-        <!-- Product 2 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="Wrist watch">
-
-            <h3>Classic Watch</h3>
-
-            <p class="rating">★★★★★</p>
-
-            <p class="price">₹2,199</p>
-
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
-
-        <!-- Product 3 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Wireless headphones">
-
-            <h3>Wireless Headphones</h3>
-
-            <p class="rating">★★★★☆</p>
-
-            <p class="price">₹1,899</p>
-
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
-
-        <!-- Product 4 -->
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80" alt="Fashion handbag">
-
-            <h3>Fashion Handbag</h3>
-
-            <p class="rating">★★★★★</p>
-
-            <p class="price">₹1,299</p>
-
-            <a href="products.html" class="cart-btn">Add to Cart</a>
-        </div>
+    <button type="button" class="cart-btn add-to-cart">Add to Cart</button>
+</div>
 
     </div>
 
-</section>
 
 <!-- Shop by Category Section -->
 <section class="categories" id="categories">
@@ -338,7 +309,7 @@
     </div>
 
     <div class="footer-bottom">
-        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+        <p>&copy; 2026 Drishya Luxe. All rights reserved.</p>
     </div>
 
 </footer>
@@ -349,7 +320,6 @@
 
 
     <!-- JavaScript file -->
-    <script src="script.js"></script>
 
 </body>
 </html>
