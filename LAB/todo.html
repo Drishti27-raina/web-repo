@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation & Dark Mode Toggle - Practical 7</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .todo-container {
+            background: #ffffff;
+            width: 460px;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.3s;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        h2 {
+            margin: 0;
+            color: #1e3a8a;
+        }
+        .theme-btn {
+            background-color: #334155;
+            color: #ffffff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button#addBtn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .completed span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+        .btn-group {
+            display: flex;
+            gap: 6px;
+        }
+        .complete-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .delete-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* =========================================
+           DARK MODE STYLES (Toggled via JavaScript)
+           ========================================= */
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        body.dark-mode .todo-container {
+            background-color: #1e293b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        body.dark-mode h2 {
+            color: #60a5fa;
+        }
+        body.dark-mode input {
+            background-color: #334155;
+            color: #ffffff;
+            border-color: #475569;
+        }
+        body.dark-mode li {
+            border-color: #334155;
+        }
+        body.dark-mode .theme-btn {
+            background-color: #facc15;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-container">
+        <div class="top-bar">
+            <h2>Student Task Manager</h2>
+            <button id="themeToggleBtn" class="theme-btn">Dark Mode</button>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const taskList = document.getElementById("taskList");
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+        // 1. Dark / Light Mode Toggle Switch
+        themeToggleBtn.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+                themeToggleBtn.textContent = "Light Mode";
+            } else {
+                themeToggleBtn.textContent = "Dark Mode";
+            }
+        });
+
+        // 2. Add Task Function
+        function addTask() {
+            const taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task first!");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            const span = document.createElement("span");
+            span.textContent = taskText;
+
+            const btnGroup = document.createElement("div");
+            btnGroup.className = "btn-group";
+
+            const completeBtn = document.createElement("button");
+            completeBtn.textContent = "Complete";
+            completeBtn.className = "complete-btn";
+
+            completeBtn.addEventListener("click", function () {
+                li.classList.toggle("completed");
+                completeBtn.textContent = li.classList.contains("completed") ? "Undo" : "Complete";
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "Delete";
+            delBtn.className = "delete-btn";
+
+            delBtn.addEventListener("click", function () {
+                li.remove();
+            });
+
+            btnGroup.appendChild(completeBtn);
+            btnGroup.appendChild(delBtn);
+            li.appendChild(span);
+            li.appendChild(btnGroup);
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+        }
+
+        addBtn.addEventListener("click", addTask);
+
+        taskInput.addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+    </script>
+
+</body>
+</html>

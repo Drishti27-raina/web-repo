@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation & localStorage - Practical 8</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+        .form-card {
+            background: #ffffff;
+            width: 440px;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1e293b;
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            display: block;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+        button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-clear {
+            background-color: #64748b;
+        }
+        .btn-clear:hover {
+            background-color: #475569;
+        }
+        .saved-box {
+            margin-top: 18px;
+            padding: 14px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1e3a8a;
+        }
+        .saved-box p {
+            margin: 6px 0 0 0;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h2>Student Registration &amp; LocalStorage</h2>
+
+        <form id="regForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter full name">
+                <small class="error" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="student@example.com">
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Mobile Number (10 digits)</label>
+                <input type="tel" id="phone" placeholder="9876543210">
+                <small class="error" id="phoneError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password (Min 8 characters)</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <small class="error" id="passwordError"></small>
+            </div>
+
+            <button type="submit">Validate &amp; Save Locally</button>
+            <button type="button" class="btn-clear" id="clearStorageBtn">Clear Saved Data</button>
+        </form>
+
+        <!-- Displays data retrieved from localStorage -->
+        <div class="saved-box" id="savedDisplay">
+            <strong>Saved Student Data (from localStorage):</strong>
+            <p id="savedText">No user data saved yet.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("regForm");
+        const savedText = document.getElementById("savedText");
+        const clearBtn = document.getElementById("clearStorageBtn");
+
+        // Retrieve and display saved data from localStorage
+        function displaySavedUser() {
+            const storedData = localStorage.getItem("studentRecord");
+            if (storedData) {
+                const user = JSON.parse(storedData);
+                savedText.textContent = `Name: ${user.name} | Email: ${user.email} | Phone: ${user.phone}`;
+            } else {
+                savedText.textContent = "No user data saved yet.";
+            }
+        }
+
+        // Automatically load saved data on page load/refresh
+        displaySavedUser();
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Reset error messages
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("phoneError").textContent = "";
+            document.getElementById("passwordError").textContent = "";
+
+            let isValid = true;
+
+            // 1. Name validation
+            if (name.length < 3) {
+                document.getElementById("nameError").textContent = "Name must be at least 3 characters.";
+                isValid = false;
+            }
+
+            // 2. Email validation
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById("emailError").textContent = "Enter a valid email address.";
+                isValid = false;
+            }
+
+            // 3. Phone validation (10 digits)
+            if (!/^[0-9]{10}$/.test(phone)) {
+                document.getElementById("phoneError").textContent = "Enter a valid 10-digit mobile number.";
+                isValid = false;
+            }
+
+            // 4. Password validation
+            if (password.length < 8) {
+                document.getElementById("passwordError").textContent = "Password must be at least 8 characters.";
+                isValid = false;
+            }
+
+            // Save to localStorage if all validations pass
+            if (isValid) {
+                const studentObj = { name, email, phone };
+                localStorage.setItem("studentRecord", JSON.stringify(studentObj));
+
+                displaySavedUser();
+                form.reset();
+                alert("Data validated and saved to localStorage!");
+            }
+        });
+
+        // Clear saved data from localStorage
+        clearBtn.addEventListener("click", function () {
+            localStorage.removeItem("studentRecord");
+            displaySavedUser();
+        });
+    </script>
+
+</body>
+</html>

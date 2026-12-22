@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Dashboard - Practical 5</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Responsive Navigation Bar (CSS Flexbox) -->
+    <header class="navbar">
+        <div class="nav-brand">StudentPortal</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#overview">Dashboard</a></li>
+                <li><a href="#courses">My Courses</a></li>
+                <li><a href="#attendance">Attendance</a></li>
+                <li><a href="#profile" class="btn-profile">Drishti (CSE)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Layout (CSS Grid) -->
+    <main class="dashboard-wrapper">
+
+        <!-- Sidebar Summary Panel -->
+        <aside class="sidebar">
+            <h2>Semester 3 Summary</h2>
+            <ul>
+                <li><strong>Roll No:</strong> 2512010</li>
+                <li><strong>Branch:</strong> B.Tech CSE</li>
+                <li><strong>Total Credits:</strong> 22.5</li>
+                <li><strong>Overall Attendance:</strong> 97%</li>
+            </ul>
+        </aside>
+
+        <!-- Course Cards Grid -->
+        <section id="courses" class="courses-section">
+            <h1>Enrolled Courses</h1>
+            <div class="course-grid">
+
+                <article class="course-card">
+                    <span class="badge">BCSL33 • Lab</span>
+                    <h3>Web Technology Lab</h3>
+                    <p>HTML5, Modern CSS, Bootstrap, JavaScript DOM, PHP &amp; MySQL.</p>
+                    <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+                    <small>Progress: 85% Completed</small>
+                </article>
+
+                <article class="course-card">
+                    <span class="badge">BCSC31 • Core</span>
+                    <h3>Digital System Design</h3>
+                    <p>Number System,FLip flops,Encoder-Decoder.</p>
+                    <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                    <small>Progress: 75% Completed</small>
+                </article>
+
+                <article class="course-card">
+                    <span class="badge">BCSC32 • Core</span>
+                    <h3>Object-Oriented Programming</h3>
+                    <p>Classes, Inheritance, Polymorphism, Exception Handling, and Java Swing.</p>
+                    <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+                    <small>Progress: 90% Completed</small>
+                </article>
+
+                <article class="course-card">
+                    <span class="badge">BCSC33 • Core</span>
+                    <h3>Engineering Mathematics 3</h3>
+                    <p>Probabailty and Statistics,Vector Spaces.</p>
+                    <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+                    <small>Progress: 70% Completed</small>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Student Course Dashboard | Web Technology Lab (BCSL33)</p>
+    </footer>
+
+</body>
+</html>

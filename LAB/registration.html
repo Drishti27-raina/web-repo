@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form - Practical 3</title>
+</head>
+<body>
+
+    <header>
+        <h1>Student Registration Form</h1>
+        <p>Please fill in all required fields marked with <strong>*</strong>.</p>
+        <hr>
+    </header>
+
+    <main>
+        <form action="#" method="post">
+
+            <!-- Personal Information Group -->
+            <fieldset>
+                <legend>Personal Details</legend>
+
+                <p>
+                    <label for="fullname">Full Name: *</label><br>
+                    <input type="text" id="fullname" name="fullname" 
+                           placeholder="Enter your full name" 
+                           minlength="3" maxlength="50" required>
+                </p>
+
+                <p>
+                    <label for="email">Email Address: *</label><br>
+                    <input type="email" id="email" name="email" 
+                           placeholder="student@example.com" required>
+                </p>
+
+                <p>
+                    <label for="password">Create Password: *</label><br>
+                    <input type="password" id="password" name="password" 
+                           placeholder="Minimum 8 characters" 
+                           minlength="8" required>
+                </p>
+
+                <p>
+                    <label for="phone">Mobile Number (10 digits): *</label><br>
+                    <input type="tel" id="phone" name="phone" 
+                           placeholder="9876543210" 
+                           pattern="[0-9]{10}" 
+                           title="Enter a valid 10-digit mobile number" required>
+                </p>
+
+                <p>
+                    <label for="dob">Date of Birth: *</label><br>
+                    <input type="date" id="dob" name="dob" 
+                           min="1995-01-01" max="2010-12-31" required>
+                </p>
+
+                <p>
+                    <span>Gender: *</span><br>
+                    <input type="radio" id="female" name="gender" value="Female" required>
+                    <label for="female">Female</label>
+
+                    <input type="radio" id="male" name="gender" value="Male">
+                    <label for="male">Male</label>
+
+                    <input type="radio" id="other" name="gender" value="Other">
+                    <label for="other">Other</label>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- Academic Information Group -->
+            <fieldset>
+                <legend>Academic Details</legend>
+
+                <p>
+                    <label for="rollno">University Roll Number: *</label><br>
+                    <input type="text" id="rollno" name="rollno" 
+                           placeholder="e.g., 2025CSE01" 
+                           pattern="[A-Za-z0-9]{6,12}" 
+                           title="6 to 12 alphanumeric characters" required>
+                </p>
+
+                <p>
+                    <label for="branch">Department / Branch: *</label><br>
+                    <select id="branch" name="branch" required>
+                        <option value="">-- Select Branch --</option>
+                        <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                        <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                        <option value="EE">Electrical Engineering (EE)</option>
+                        <option value="ME">Mechanical Engineering (ME)</option>
+                        <option value="CE">Civil Engineering (CE)</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="semester">Current Semester (1–8): *</label><br>
+                    <input type="number" id="semester" name="semester" 
+                           min="1" max="8" value="3" required>
+                </p>
+
+                <p>
+                    <span>Elective Interests:</span><br>
+                    <input type="checkbox" id="webdev" name="interests[]" value="Web Development">
+                    <label for="webdev">Web Development</label><br>
+
+                    <input type="checkbox" id="aiml" name="interests[]" value="AI & ML">
+                    <label for="aiml">Artificial Intelligence &amp; ML</label><br>
+
+                    <input type="checkbox" id="cyber" name="interests[]" value="Cybersecurity">
+                    <label for="cyber">Cybersecurity</label>
+                </p>
+
+                <p>
+                    <label for="photo">Upload Student ID / Photo:</label><br>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                </p>
+
+                <p>
+                    <label for="address">Residential Address: *</label><br>
+                    <textarea id="address" name="address" rows="3" cols="40" 
+                              placeholder="Enter your complete address" required></textarea>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- Declaration & Submit -->
+            <p>
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I confirm that the above information is accurate. *</label>
+            </p>
+
+            <p>
+                <button type="submit">Register Student</button>
+                <button type="reset">Clear Form</button>
+            </p>
+
+        </form>
+    </main>
+
+</body>
+</html>

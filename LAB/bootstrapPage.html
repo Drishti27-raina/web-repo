@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Practical 6</title>
+    <!-- Full Bootstrap CSS Link -->
+    <link href="https://jsdelivr.net.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- 1. Simple Navbar -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">My College Portal</a>
+        </div>
+    </nav>
+
+    <!-- 2. Main Container -->
+    <div class="container my-4">
+
+        <!-- Hero Box -->
+        <div class="p-4 mb-4 bg-white border rounded text-center">
+            <h1>Welcome to Web Technology Lab</h1>
+            <p class="text-muted">A simple responsive page built with Bootstrap 5.</p>
+            <button class="btn btn-primary">Click Me</button>
+        </div>
+
+        <!-- 3. Bootstrap 12-Column Grid (3 Cards) -->
+        <div class="row g-3">
+
+            <!-- Column 1 (4 + 4 + 4 = 12 columns on medium/large screens) -->
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h5>HTML5</h5>
+                    <p>Used for webpage structure.</p>
+                    <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h5>CSS3</h5>
+                    <p>Used for styling and layout.</p>
+                    <button class="btn btn-outline-success btn-sm">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h5>Bootstrap 5</h5>
+                    <p>Makes pages responsive quickly.</p>
+                    <button class="btn btn-outline-dark btn-sm">Learn More</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4. Simple Form -->
+        <div class="card p-4 mt-4">
+            <h4>Quick Contact Form</h4>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Full Bootstrap JS Link -->
+    <script src="https://jsdelivr.net.min.css"></script>
+</body>
+</html>
