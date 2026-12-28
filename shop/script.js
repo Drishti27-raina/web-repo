@@ -601,6 +601,37 @@ if (themeToggle) {
     // 7. CHECKOUT PAGE
     // =========================================
 
+    // SEND DATA TO PHP
+    async function sendToServer(url, body) {
+        try {
+            const response = await fetch(url, { method: "POST", body: body });
+            return await response.json();
+        } catch (error) {
+            console.error("Server error:", error);
+            return { success: false, message: "Could not reach the server." };
+        }
+    }
+
+    // CONTACT AND NEWSLETTER FORMS
+    function connectForm(selector, url) {
+        document.querySelectorAll(selector).forEach(form => {
+            form.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const result = await sendToServer(url, new FormData(form));
+
+                showToast(result.message, {
+                    type: result.success ? "success" : "error"
+                });
+
+                if (result.success) form.reset();
+            });
+        });
+    }
+
+    connectForm(".contact-form", "contact.php");
+    connectForm(".newsletter-form", "subscribe.php");
+
     const checkoutForm = document.querySelector("#checkout-form");
 
     function renderCheckout() {
@@ -652,7 +683,7 @@ if (themeToggle) {
     if (checkoutForm) {
         renderCheckout();
 
-        checkoutForm.addEventListener("submit", function (event) {
+        checkoutForm.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             const cart = getCart();
@@ -677,20 +708,24 @@ if (themeToggle) {
             const customerPhone = phoneField.value.trim();
             const customerAddress = addressField.value.trim();
 
-            const order = {
-                id: "DL" + Date.now().toString().slice(-8),
-                customer: customerName,
+            const submitButton = checkoutForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+
+            const result = await sendToServer("order.php", JSON.stringify({
+                name: customerName,
                 email: customerEmail,
                 phone: customerPhone,
                 address: customerAddress,
-                items: cart,
-                total: cart.reduce(
-                    (sum, item) =>
-                        sum + Number(item.price) * Number(item.quantity),
-                    0
-                ),
-                date: new Date().toLocaleString()
-            };
+                items: cart
+            }));
+
+            if (!result.success) {
+                showToast(result.message, { type: "error" });
+                submitButton.disabled = false;
+                return;
+            }
+
+            const order = result.order;
 
             localStorage.setItem(
                 "drishyaLuxeLastOrder",
